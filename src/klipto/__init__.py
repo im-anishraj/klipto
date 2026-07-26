@@ -1,6 +1,16 @@
 """Klipto — AI-powered media processing engine."""
 
-from klipto import config, exceptions, logging, media, subtitles, transcription, types
+from klipto import (
+    config,
+    exceptions,
+    logging,
+    media,
+    subtitles,
+    transcription,
+    types,
+    video,
+    vision,
+)
 from klipto.config import KliptoSettings, get_settings
 from klipto.logging import configure_logging, get_logger
 
@@ -16,6 +26,8 @@ __all__ = [
     "subtitles",
     "transcription",
     "types",
+    "video",
+    "vision",
 ]
 
 __version__ = "0.1.0"
