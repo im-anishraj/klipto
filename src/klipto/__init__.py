@@ -1,6 +1,7 @@
 """Klipto — AI-powered media processing engine."""
 
 from klipto import (
+    audio,
     config,
     exceptions,
     logging,
@@ -16,6 +17,7 @@ from klipto.logging import configure_logging, get_logger
 
 __all__ = [
     "KliptoSettings",
+    "audio",
     "config",
     "configure_logging",
     "exceptions",

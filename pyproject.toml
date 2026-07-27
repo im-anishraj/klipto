@@ -17,6 +17,16 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+audio = [
+    "torch>=2.13.0",
+    "torchaudio>=2.11.0",
+    "torchvision>=0.28.0",
+    "silero-vad>=4.0",
+    "pyloudnorm>=0.1",
+    "soundfile>=0.12",
+    "scipy>=1.11",
+    # whisperx and resemble-enhance omitted due to pinned older torch versions
+]
 dev = [
     "pytest>=8.0",
     "pytest-cov>=6.0",
@@ -60,6 +70,7 @@ python_version = "3.12"
 strict = true
 warn_return_any = true
 warn_unused_configs = true
+warn_unused_ignores = false
 mypy_path = "src"
 packages = ["klipto"]
 

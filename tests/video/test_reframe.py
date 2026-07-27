@@ -56,7 +56,7 @@ class TestAutoReframe:
         mock_info.has_video = True
         mock_info.width = 1920
         mock_info.height = 1080
-        mock_info.duration_seconds = 10.0
+        mock_info.duration = 10.0
         mock_probe.return_value = mock_info
 
         mock_detect_scenes.return_value = [(0.0, 5.0), (5.0, 10.0)]

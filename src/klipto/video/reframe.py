@@ -40,15 +40,15 @@ def auto_reframe(
         raise FileNotFoundError(f"Video file not found: {video_path}")
 
     info = probe(video_path)
-    if not info.has_video or info.width == 0 or info.height == 0:
+    if not info.has_video or not info.width or not info.height:
         raise ValueError(f"Invalid video file for reframing: {video_path}")
 
     # Parse target aspect ratio
     w_ratio, h_ratio = map(int, target_ratio.split(":"))
     target_aspect = w_ratio / h_ratio
 
-    orig_w = info.width
-    orig_h = info.height
+    orig_w = int(info.width)
+    orig_h = int(info.height)
 
     # Calculate crop dimensions (maximizing height or width depending on ratio)
     if (orig_w / orig_h) > target_aspect:
@@ -69,7 +69,7 @@ def auto_reframe(
 
     if not scenes:
         # Fallback to single scene if detection fails or finds no cuts
-        scenes = [(0.0, float(info.duration_seconds))]
+        scenes = [(0.0, float(info.duration))]
 
     log.info("tracking_faces_across_scenes", num_scenes=len(scenes))
 
@@ -84,19 +84,19 @@ def auto_reframe(
 
         # Determine center
         if face:
-            cx = face.box.center_x * orig_w
-            cy = face.box.center_y * orig_h
+            cx = float(face.box.center_x * orig_w)
+            cy = float(face.box.center_y * orig_h)
         else:
             # Default to center of screen if no face found
-            cx = orig_w / 2.0
-            cy = orig_h / 2.0
+            cx = float(orig_w / 2.0)
+            cy = float(orig_h / 2.0)
 
         crop_x = int(cx - (crop_w / 2.0))
         crop_y = int(cy - (crop_h / 2.0))
 
         # Clamp coordinates to frame boundaries
-        crop_x = max(0, min(orig_w - crop_w, crop_x))
-        crop_y = max(0, min(orig_h - crop_h, crop_y))
+        crop_x = int(max(0, min(orig_w - crop_w, crop_x)))
+        crop_y = int(max(0, min(orig_h - crop_h, crop_y)))
 
         # Slice video, apply crop
         # Note: trim uses seconds (or PTS)

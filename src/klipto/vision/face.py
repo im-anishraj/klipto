@@ -17,7 +17,9 @@ from klipto.logging import get_logger
 from klipto.vision.models import BoundingBox, FaceDetection
 
 if TYPE_CHECKING:
-    from mediapipe.tasks.python.vision.face_detector import FaceDetectorResult  # type: ignore[import-untyped]
+    from mediapipe.tasks.python.vision.face_detector import (  # type: ignore
+        FaceDetectorResult,  # type: ignore[import-untyped]
+    )
 
 log = get_logger(__name__)
 
